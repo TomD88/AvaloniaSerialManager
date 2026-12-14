@@ -1,0 +1,112 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "detail": "Build the AvaloniaSerialManager app",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "AvaloniaSerialManager/AvaloniaSerialManager.csproj",
+        "--nologo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "silent",
+        "clear": true
+      }
+    },
+    {
+      "label": "build solution",
+      "detail": "Build app and tests through the .slnx solution",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "AvaloniaSerialManager.slnx",
+        "--nologo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "silent",
+        "clear": true
+      }
+    },
+    {
+      "label": "test",
+      "detail": "Run the xUnit test suite",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "tests/AvaloniaSerialManager.Tests/AvaloniaSerialManager.Tests.csproj",
+        "--nologo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "run",
+      "detail": "Run the app without the debugger",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "AvaloniaSerialManager/AvaloniaSerialManager.csproj"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "none",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "clean",
+      "detail": "Clean build outputs",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "clean",
+        "AvaloniaSerialManager/AvaloniaSerialManager.csproj",
+        "--nologo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "none",
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "silent",
+        "clear": true
+      }
+    }
+  ]
+}

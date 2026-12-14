@@ -338,3 +338,6 @@ ASALocalRun/
 
 # BeatPulse healthcheck temp database
 healthchecksdb
+# Agent tooling local state (logs, per-machine hook paths)
+.token-pilot/
+.claude/

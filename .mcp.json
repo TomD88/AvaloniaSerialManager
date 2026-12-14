@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "token-pilot": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "token-pilot"
+      ]
+    },
+    "context-mode": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "claude-context-mode"
+      ]
+    }
+  }
+}
