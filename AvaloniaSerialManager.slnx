@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/AvaloniaSerialManager.Tests/AvaloniaSerialManager.Tests.csproj" />
+  </Folder>
+  <Project Path="AvaloniaSerialManager/AvaloniaSerialManager.csproj" />
+</Solution>

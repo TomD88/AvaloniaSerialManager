@@ -1,0 +1,121 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AvaloniaSerialManager.ViewModels"
+             xmlns:models="using:AvaloniaSerialManager.Models"
+             xmlns:controls="using:AvaloniaSerialManager.Controls"
+             x:Class="AvaloniaSerialManager.Views.TerminalView"
+             x:DataType="vm:TerminalViewModel">
+
+  <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="10">
+
+    <!-- Terminal toolbar -->
+    <Border Grid.Row="0" Classes="card" Padding="10,8">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+          <CheckBox Content="Timestamp" IsChecked="{Binding ShowTimestamps}" />
+          <CheckBox Content="HEX RX" IsChecked="{Binding IsHexView}" />
+          <CheckBox Content="Grafico" IsChecked="{Binding ShowChart}" />
+          <CheckBox Content="Auto-scroll" IsChecked="{Binding AutoScroll}" />
+          <CheckBox Content="Pausa" IsChecked="{Binding IsPaused}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <TextBlock Text="{Binding RxBytesText}" Classes="mono muted" FontSize="11.5" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding TxBytesText}" Classes="mono muted" FontSize="11.5" VerticalAlignment="Center" />
+          <Button Content="Pulisci" Command="{Binding ClearTerminalCommand}" Classes="ghost" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Output -->
+    <Border Grid.Row="1" Classes="terminalFrame">
+      <ListBox x:Name="OutputList"
+               ItemsSource="{Binding Entries}"
+               Classes="terminal"
+               ScrollViewer.VerticalScrollBarVisibility="Auto"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="models:TerminalEntry">
+            <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8">
+              <TextBlock Text="{Binding TimeText}" Classes="mono time" VerticalAlignment="Top" />
+              <TextBlock Grid.Column="1"
+                         Text="{Binding DirectionText}"
+                         Classes="mono"
+                         Classes.rx="{Binding IsRx}"
+                         Classes.tx="{Binding IsTx}"
+                         Classes.system="{Binding IsSystem}"
+                         VerticalAlignment="Top" />
+              <TextBlock Grid.Column="2"
+                         Text="{Binding DisplayText}"
+                         Classes="mono"
+                         Classes.rx="{Binding IsRx}"
+                         Classes.tx="{Binding IsTx}"
+                         Classes.system="{Binding IsSystem}"
+                         TextWrapping="Wrap" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+
+    <!-- Live transfer activity -->
+    <Border Grid.Row="2"
+            Classes="card"
+            Padding="12,10"
+            IsVisible="{Binding ShowChart}">
+      <Grid RowDefinitions="Auto,Auto" RowSpacing="4">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="Attività trasferimento" Classes="cardTitle" />
+            <TextBlock Text="ultimi 120 s" Classes="caption" VerticalAlignment="Center" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+            <TextBlock Text="{Binding RxRateText}" Classes="mono rx" FontSize="11.5" />
+            <TextBlock Text="{Binding TxRateText}" Classes="mono tx" FontSize="11.5" />
+          </StackPanel>
+        </Grid>
+        <Border Grid.Row="1" Classes="chartFrame">
+          <controls:ThroughputChart Samples="{Binding Samples}"
+                                    Height="104"
+                                    RxBrush="{DynamicResource RxBrush}"
+                                    TxBrush="{DynamicResource TxBrush}"
+                                    GridBrush="{DynamicResource ChartGridBrush}"
+                                    LabelBrush="{DynamicResource MutedBrush}" />
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- Composer -->
+    <Border Grid.Row="3" Classes="card" Padding="10">
+      <StackPanel Spacing="8">
+        <TextBox Text="{Binding SendText}"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 MinHeight="68"
+                 MaxHeight="140"
+                 PlaceholderText="Scrivi un comando e premi Invia…" />
+        <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto" ColumnSpacing="12">
+          <CheckBox Content="HEX" IsChecked="{Binding IsHexSend}" />
+          <ComboBox Grid.Column="1"
+                    ItemsSource="{Binding LineEndings}"
+                    SelectedItem="{Binding SelectedLineEnding}"
+                    IsEnabled="{Binding IsTextLineEndingEnabled}"
+                    Width="132" />
+          <CheckBox Grid.Column="2" Content="Pulisci dopo invio" IsChecked="{Binding ClearAfterSend}" />
+          <TextBlock Grid.Column="3"
+                     Text="{Binding StatusMessage}"
+                     Classes="muted"
+                     FontSize="11"
+                     TextTrimming="CharacterEllipsis"
+                     VerticalAlignment="Center" />
+          <Button Grid.Column="4"
+                  Content="Invia"
+                  Command="{Binding SendCommand}"
+                  IsEnabled="{Binding IsConnected}"
+                  Classes="primary"
+                  MinWidth="96" />
+        </Grid>
+      </StackPanel>
+    </Border>
+
+  </Grid>
+</UserControl>

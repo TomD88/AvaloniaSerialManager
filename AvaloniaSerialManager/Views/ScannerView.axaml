@@ -1,0 +1,188 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AvaloniaSerialManager.ViewModels"
+             xmlns:models="using:AvaloniaSerialManager.Models"
+             xmlns:controls="using:AvaloniaSerialManager.Controls"
+             x:Class="AvaloniaSerialManager.Views.ScannerView"
+             x:DataType="vm:ScannerViewModel">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="14">
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Analisi della porta" Classes="cardTitle" />
+          <TextBlock Text="Apre la porta in sola ricezione e osserva i dati in arrivo. La rilevazione automatica confronta più baud rate e propone quello che produce il testo più leggibile."
+                     Classes="muted"
+                     FontSize="12"
+                     TextWrapping="Wrap" />
+
+          <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="16">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Durata analisi" Classes="caption" />
+              <ComboBox ItemsSource="{Binding ScanDurations}"
+                        SelectedItem="{Binding ScanSeconds}"
+                        IsEnabled="{Binding IsManualDurationEnabled}"
+                        Width="96" />
+            </StackPanel>
+            <CheckBox Grid.Column="1"
+                      Content="Rileva automaticamente il baud rate"
+                      IsChecked="{Binding AutoDetectBaud}"
+                      VerticalAlignment="Bottom"
+                      Margin="0,0,0,6" />
+            <StackPanel Grid.Column="2"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom">
+              <Button Content="Avvia analisi"
+                      Command="{Binding ScanCommand}"
+                      IsEnabled="{Binding CanStartScan}"
+                      Classes="primary" />
+              <Button Content="Annulla"
+                      Command="{Binding CancelScanCommand}"
+                      IsVisible="{Binding IsScanning}"
+                      Classes="ghost" />
+            </StackPanel>
+          </Grid>
+
+          <TextBlock Text="La rilevazione automatica campiona circa 1 secondo per ogni baud rate."
+                     Classes="caption"
+                     IsVisible="{Binding AutoDetectBaud}" />
+
+          <ProgressBar Value="{Binding Progress}"
+                       Maximum="100"
+                       Height="6"
+                       IsVisible="{Binding IsScanning}" />
+          <TextBlock Text="{Binding Status}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <!-- Report -->
+      <Border Classes="card" IsVisible="{Binding HasReport}">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel>
+              <TextBlock Text="Risultato dell'analisi" Classes="cardTitle" />
+              <TextBlock Text="{Binding Report.DurationText}" Classes="caption" />
+            </StackPanel>
+            <Button Grid.Column="1"
+                    Content="Applica baud suggerito"
+                    Command="{Binding ApplySuggestionCommand}"
+                    IsVisible="{Binding CanApplySuggestion}"
+                    Classes="primary" />
+          </Grid>
+
+          <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+            <StackPanel Spacing="2">
+              <TextBlock Text="Attività" Classes="caption" />
+              <TextBlock Text="{Binding Report.ActivityLevel}" FontWeight="SemiBold" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="2">
+              <TextBlock Text="Byte ricevuti" Classes="caption" />
+              <TextBlock Text="{Binding Report.BytesText}" FontWeight="SemiBold" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="2">
+              <TextBlock Text="Velocità" Classes="caption" />
+              <TextBlock Text="{Binding Report.DataRateText}" FontWeight="SemiBold" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Spacing="2">
+              <TextBlock Text="Righe rilevate" Classes="caption" />
+              <TextBlock Text="{Binding Report.Profile.LineCount}" FontWeight="SemiBold" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="2">
+              <TextBlock Text="Fine riga" Classes="caption" />
+              <TextBlock Text="{Binding Report.Profile.LineEnding}" FontWeight="SemiBold" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="2" Spacing="2">
+              <TextBlock Text="Testo stampabile" Classes="caption" />
+              <TextBlock Text="{Binding Report.Profile.PrintablePercentText}" FontWeight="SemiBold" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Spacing="2">
+              <TextBlock Text="Tipo di dati" Classes="caption" />
+              <TextBlock Text="{Binding Report.Profile.DataKind}" FontWeight="SemiBold" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="1" Spacing="2">
+              <TextBlock Text="Protocollo probabile" Classes="caption" />
+              <TextBlock Text="{Binding Report.Profile.ProtocolHint}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="2" Spacing="2">
+              <TextBlock Text="Baud suggerito" Classes="caption" />
+              <TextBlock Text="{Binding Report.SuggestedBaudText}" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding Report.ConfidenceText, StringFormat='Confidenza {0}'}" Classes="caption" />
+            </StackPanel>
+          </Grid>
+
+          <StackPanel Spacing="4">
+            <TextBlock Text="Anteprima testo" Classes="caption" />
+            <Border Classes="terminalFrame" MaxHeight="170">
+              <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="6">
+                <TextBlock Text="{Binding Report.Profile.SampleText}"
+                           Classes="mono terminalText"
+                           TextWrapping="Wrap" />
+              </ScrollViewer>
+            </Border>
+          </StackPanel>
+
+          <StackPanel Spacing="4">
+            <TextBlock Text="Anteprima esadecimale" Classes="caption" />
+            <TextBlock Text="{Binding Report.Profile.SampleHex}" Classes="mono muted" TextWrapping="Wrap" />
+          </StackPanel>
+
+          <StackPanel Spacing="4">
+            <Grid ColumnDefinitions="Auto,*">
+              <TextBlock Text="Attività di trasferimento" Classes="caption" />
+              <TextBlock Grid.Column="1"
+                         Text="{Binding Report.TimelineSpanText}"
+                         Classes="caption"
+                         HorizontalAlignment="Right" />
+            </Grid>
+            <Border Classes="chartFrame">
+              <controls:ThroughputChart Samples="{Binding Report.Timeline}"
+                                        Height="116"
+                                        RxBrush="{DynamicResource RxBrush}"
+                                        TxBrush="{DynamicResource TxBrush}"
+                                        GridBrush="{DynamicResource ChartGridBrush}"
+                                        LabelBrush="{DynamicResource MutedBrush}" />
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Baud candidates -->
+      <Border Classes="card" IsVisible="{Binding HasReport}">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Candidati baud rate" Classes="cardTitle" />
+          <TextBlock Text="Il punteggio combina testo stampabile, struttura delle righe e assenza di byte nulli. Utile per dispositivi che trasmettono testo; per protocolli binari la scelta va verificata a mano."
+                     Classes="caption"
+                     TextWrapping="Wrap" />
+
+          <Grid ColumnDefinitions="100,80,80,80,*" ColumnSpacing="10" Margin="0,4,0,2">
+            <TextBlock Text="Baud" Classes="caption" />
+            <TextBlock Grid.Column="1" Text="Byte" Classes="caption" />
+            <TextBlock Grid.Column="2" Text="Righe" Classes="caption" />
+            <TextBlock Grid.Column="3" Text="Punteggio" Classes="caption" />
+            <TextBlock Grid.Column="4" Text="Anteprima" Classes="caption" />
+          </Grid>
+
+          <ItemsControl ItemsSource="{Binding Candidates}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:BaudCandidate">
+                <Grid ColumnDefinitions="100,80,80,80,*" ColumnSpacing="10" Margin="0,2">
+                  <TextBlock Text="{Binding BaudRateText}" Classes="mono" />
+                  <TextBlock Grid.Column="1" Text="{Binding BytesText}" Classes="mono muted" />
+                  <TextBlock Grid.Column="2" Text="{Binding LinesText}" Classes="mono muted" />
+                  <TextBlock Grid.Column="3" Text="{Binding ScoreText}" Classes="mono" />
+                  <TextBlock Grid.Column="4" Text="{Binding PreviewText}" Classes="mono muted" TextTrimming="CharacterEllipsis" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
