@@ -1,0 +1,61 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaSerialManager.App"
+             RequestedThemeVariant="Default">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F4F5F7" />
+          <SolidColorBrush x:Key="HeaderBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="CardBorderBrush" Color="#E1E4E8" />
+          <SolidColorBrush x:Key="TextBrush" Color="#1B1F24" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#6A737D" />
+          <SolidColorBrush x:Key="AccentBrush" Color="#2563EB" />
+          <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TerminalBrush" Color="#0E1116" />
+          <SolidColorBrush x:Key="TerminalTextBrush" Color="#D7DEE8" />
+          <SolidColorBrush x:Key="ChartBackgroundBrush" Color="#FBFCFD" />
+          <SolidColorBrush x:Key="ChartGridBrush" Color="#E5E8EC" />
+          <SolidColorBrush x:Key="RxBrush" Color="#3FB950" />
+          <SolidColorBrush x:Key="TxBrush" Color="#58A6FF" />
+          <SolidColorBrush x:Key="SystemBrush" Color="#D29922" />
+          <SolidColorBrush x:Key="ErrorBrush" Color="#DC2626" />
+          <SolidColorBrush x:Key="StatusPillBrush" Color="#EDEFF2" />
+          <SolidColorBrush x:Key="StatusPillConnectedBrush" Color="#DCFCE7" />
+          <SolidColorBrush x:Key="StatusPillForegroundBrush" Color="#4B5563" />
+          <SolidColorBrush x:Key="StatusPillConnectedForegroundBrush" Color="#166534" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="AppBackgroundBrush" Color="#121418" />
+          <SolidColorBrush x:Key="HeaderBrush" Color="#171A1F" />
+          <SolidColorBrush x:Key="CardBrush" Color="#1B1F26" />
+          <SolidColorBrush x:Key="CardBorderBrush" Color="#2B313B" />
+          <SolidColorBrush x:Key="TextBrush" Color="#E6E9EE" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#98A2B3" />
+          <SolidColorBrush x:Key="AccentBrush" Color="#4C8DFF" />
+          <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TerminalBrush" Color="#0A0C10" />
+          <SolidColorBrush x:Key="TerminalTextBrush" Color="#D7DEE8" />
+          <SolidColorBrush x:Key="ChartBackgroundBrush" Color="#0F1216" />
+          <SolidColorBrush x:Key="ChartGridBrush" Color="#2A3038" />
+          <SolidColorBrush x:Key="RxBrush" Color="#56D364" />
+          <SolidColorBrush x:Key="TxBrush" Color="#79B8FF" />
+          <SolidColorBrush x:Key="SystemBrush" Color="#E3B341" />
+          <SolidColorBrush x:Key="ErrorBrush" Color="#F87171" />
+          <SolidColorBrush x:Key="StatusPillBrush" Color="#232830" />
+          <SolidColorBrush x:Key="StatusPillConnectedBrush" Color="#12351F" />
+          <SolidColorBrush x:Key="StatusPillForegroundBrush" Color="#AAB4C0" />
+          <SolidColorBrush x:Key="StatusPillConnectedForegroundBrush" Color="#7EE2A8" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://AvaloniaSerialManager/Styles/AppStyles.axaml" />
+  </Application.Styles>
+</Application>

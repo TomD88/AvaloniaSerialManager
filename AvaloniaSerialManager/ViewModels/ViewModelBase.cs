@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using ReactiveUI;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AvaloniaSerialManager.ViewModels
+namespace AvaloniaSerialManager.ViewModels;
+
+public abstract class ViewModelBase : ObservableObject
 {
-    public class ViewModelBase : ReactiveObject
-    {
-    }
 }

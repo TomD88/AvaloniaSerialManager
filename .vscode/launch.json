@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Avalonia Serial Manager",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/AvaloniaSerialManager/bin/Debug/net10.0/AvaloniaSerialManager.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/AvaloniaSerialManager",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    },
+    {
+      "name": "Avalonia Serial Manager (no build)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/AvaloniaSerialManager/bin/Debug/net10.0/AvaloniaSerialManager.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/AvaloniaSerialManager",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    }
+  ]
+}

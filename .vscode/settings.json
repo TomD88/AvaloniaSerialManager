@@ -1,0 +1,15 @@
+{
+  "dotnet.defaultSolution": "AvaloniaSerialManager.slnx",
+  "terminal.integrated.env.linux": {
+    "DOTNET_ROOT": "${env:HOME}/.dotnet",
+    "PATH": "${env:HOME}/.dotnet:${env:PATH}"
+  },
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  }
+}

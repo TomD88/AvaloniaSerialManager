@@ -1,0 +1,198 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaSerialManager.ViewModels"
+        xmlns:views="using:AvaloniaSerialManager.Views"
+        xmlns:converters="using:AvaloniaSerialManager.Converters"
+        x:Class="AvaloniaSerialManager.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Avalonia Serial Manager"
+        Width="1180"
+        Height="780"
+        MinWidth="980"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+
+  <Window.Resources>
+    <converters:EnumDisplayConverter x:Key="EnumDisplayConverter" />
+    <DataTemplate x:Key="EnumTemplate" x:CompileBindings="False">
+      <TextBlock Text="{Binding Converter={StaticResource EnumDisplayConverter}}" />
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+
+    <!-- Header -->
+    <Border Grid.Row="0"
+            Background="{DynamicResource HeaderBrush}"
+            BorderBrush="{DynamicResource CardBorderBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="16,12">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Border Width="34" Height="34" CornerRadius="9" Background="{DynamicResource AccentBrush}">
+            <TextBlock Text="⌁"
+                       FontSize="22"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+          </Border>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Avalonia Serial Manager" Classes="appTitle" />
+            <TextBlock Text="Terminale seriale cross-platform" Classes="caption" />
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Border Classes="statusPill" Classes.connected="{Binding IsConnected}">
+            <StackPanel Orientation="Horizontal" Spacing="7">
+              <Ellipse Width="8" Height="8" VerticalAlignment="Center" />
+              <TextBlock Text="{Binding ConnectionStatusText}" FontSize="12" FontWeight="SemiBold" />
+            </StackPanel>
+          </Border>
+          <Button Content="{Binding ThemeButtonText}"
+                  Command="{Binding ToggleThemeCommand}"
+                  Classes="ghost" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Main content -->
+    <Grid Grid.Row="1" ColumnDefinitions="360,*" ColumnSpacing="14" Margin="16">
+
+      <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14">
+
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <TextBlock Text="Connessione" Classes="cardTitle" />
+
+              <StackPanel Spacing="4">
+                <TextBlock Text="Porta seriale" Classes="caption" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                  <ComboBox Grid.Column="0"
+                            ItemsSource="{Binding PortNames}"
+                            Text="{Binding PortName}"
+                            IsEditable="True"
+                            PlaceholderText="/dev/ttyUSB0 o COM3"
+                            HorizontalAlignment="Stretch" />
+                  <Button Grid.Column="1"
+                          Content="↻"
+                          Command="{Binding RefreshPortsCommand}"
+                          Classes="ghost"
+                          ToolTip.Tip="Cerca porte seriali" />
+                </Grid>
+                <TextBlock Text="{Binding PortDescription}"
+                           Classes="muted"
+                           FontSize="11"
+                           TextWrapping="Wrap" />
+              </StackPanel>
+
+              <StackPanel Spacing="4">
+                <TextBlock Text="Baud rate" Classes="caption" />
+                <ComboBox ItemsSource="{Binding BaudRates}"
+                          Text="{Binding BaudRateText}"
+                          IsEditable="True"
+                          HorizontalAlignment="Stretch" />
+              </StackPanel>
+
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="Bit di dati" Classes="caption" />
+                  <ComboBox ItemsSource="{Binding DataBitsOptions}"
+                            SelectedItem="{Binding DataBits}"
+                            HorizontalAlignment="Stretch" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4">
+                  <TextBlock Text="Parità" Classes="caption" />
+                  <ComboBox ItemsSource="{Binding Parities}"
+                            SelectedItem="{Binding Parity}"
+                            ItemTemplate="{StaticResource EnumTemplate}"
+                            HorizontalAlignment="Stretch" />
+                </StackPanel>
+              </Grid>
+
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="Stop bits" Classes="caption" />
+                  <ComboBox ItemsSource="{Binding StopBitsOptions}"
+                            SelectedItem="{Binding StopBits}"
+                            ItemTemplate="{StaticResource EnumTemplate}"
+                            HorizontalAlignment="Stretch" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4">
+                  <TextBlock Text="Handshake" Classes="caption" />
+                  <ComboBox ItemsSource="{Binding Handshakes}"
+                            SelectedItem="{Binding Handshake}"
+                            ItemTemplate="{StaticResource EnumTemplate}"
+                            HorizontalAlignment="Stretch" />
+                </StackPanel>
+              </Grid>
+
+              <StackPanel Orientation="Horizontal" Spacing="18">
+                <CheckBox Content="DTR" IsChecked="{Binding DtrEnable}" />
+                <CheckBox Content="RTS" IsChecked="{Binding RtsEnable}" />
+              </StackPanel>
+
+              <Button Content="{Binding ConnectionButtonText}"
+                      Command="{Binding ToggleConnectionCommand}"
+                      IsEnabled="{Binding IsNotBusy}"
+                      Classes="primary"
+                      Classes.danger="{Binding IsConnected}"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <TextBlock Text="Registrazione" Classes="cardTitle" />
+              <CheckBox Content="Salva la sessione su file" IsChecked="{Binding LogToFile}" />
+              <TextBlock Text="{Binding LogFilePath}"
+                         Classes="caption"
+                         TextWrapping="Wrap"
+                         IsVisible="{Binding LogToFile}" />
+              <Button Content="Apri cartella log"
+                      Command="{Binding OpenLogFolderCommand}"
+                      Classes="ghost"
+                      HorizontalAlignment="Left" />
+              <CheckBox Content="Aggiorna automaticamente le porte"
+                        IsChecked="{Binding AutoRefreshPorts}" />
+            </StackPanel>
+          </Border>
+
+        </StackPanel>
+      </ScrollViewer>
+
+      <TabControl x:Name="MainTabs" Grid.Column="1">
+        <TabItem Header="Terminale">
+          <views:TerminalView DataContext="{Binding Terminal}" />
+        </TabItem>
+        <TabItem Header="Scanner porta">
+          <views:ScannerView DataContext="{Binding Scanner}" />
+        </TabItem>
+      </TabControl>
+
+    </Grid>
+
+    <!-- Status bar -->
+    <Border Grid.Row="2"
+            Background="{DynamicResource HeaderBrush}"
+            BorderBrush="{DynamicResource CardBorderBrush}"
+            BorderThickness="0,1,0,0"
+            Padding="16,8">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+        <TextBlock Text="{Binding StatusMessage}"
+                   Classes="muted"
+                   FontSize="12"
+                   TextTrimming="CharacterEllipsis"
+                   VerticalAlignment="Center" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14">
+          <TextBlock Text="{Binding Terminal.RxBytesText}" Classes="mono muted" FontSize="11.5" />
+          <TextBlock Text="{Binding Terminal.TxBytesText}" Classes="mono muted" FontSize="11.5" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+  </Grid>
+</Window>
